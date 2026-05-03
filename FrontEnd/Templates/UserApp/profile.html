@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Профиль</title>
+        <link rel="stylesheet" href="{% static 'WebGames2026/css/form.css' %}">
+
+        <style>
+
+            form
+            {
+                width: 500px;
+            }
+
+            input
+            {
+                width: 300px;
+            }
+            
+        </style>
+
+    </head>
+
+    <body>
+
+        <form>
+
+            <p id="header-form">Профиль</p>
+            
+            {{ form.as_p }}
+            
+            <a id="link-button" href="{% url 'UserApp:change_user_data' %}">Изменить данные</a>
+            <a id="link-button" href="{% url 'UserApp:change_password' %}">Изменить пароль</a>
+            <a id="link-button" href="{% url 'main_page' %}">Главная</a>
+            <div id="error-message">{{error_message}}</div>
+    
+        </form>
+    
+</body>
+
+</html>

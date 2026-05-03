@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Судоку - Выбор игры</title>
+        <link rel="stylesheet" href="{% static 'SudokuApp/css/choise.css' %}">
+    </head>
+
+    <body>
+
+        <div id="choise-game">
+            <table cellspacing="0">
+                
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Время создания</th>
+                    <th>Уровень</th>
+                    <th>Выбор игры</th>
+                </tr>
+
+                {% for game in games %}
+                    
+                    {% if game.completed %}
+                    
+                        <tr>
+                            <td>{{game.id}}</td>
+                            <td>{{game.name}}</td>
+                            <td>{{game.date_time_created|date:"d.m.Y H:i:s"}}</td>
+                            <td>{{game.level}}</td>
+                            <td><a href="{% url 'SudokuApp:result_game' game.id %}" style="background-color: rgb(0, 76, 0);">Результаты</a></td>
+                        </tr>
+
+                    {% else %}
+                   
+                        <tr>
+                            <td>{{game.id}}</td>
+                            <td>{{game.name}}</td>
+                            <td>{{game.date_time_created|date:"d.m.Y H:i:s"}}</td>
+                            <td>{{game.level}}</td>
+                            <td><a href="{% url 'SudokuApp:game' game.id %}">Играть</a></td>
+                        </tr>
+                    
+                    {% endif %}
+                
+                {% endfor %}
+
+            </table>
+        </div>
+
+        <form action="{% url 'SudokuApp:new_game' %}" method="post">
+            {% csrf_token %}
+            <div id="new-game">
+                <div>Новая игра:</div>
+                <input id="name" name="name" required type="text" maxlength="150" placeholder="Название игры...">
+                <input id="level" name="level" required type="number" min="1" max="80" step="1" placeholder="Уровень...">
+                <button type="submit">Играть</button>
+            </div>
+        </form>
+    
+    </body>
+
+</html>

@@ -1,0 +1,27 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Регистрация</title>
+        <link rel="stylesheet" href="{% static 'WebGames2026/css/form.css' %}">
+    </head>
+
+    <body>
+
+        <form action="{% url 'UserApp:registration_send' %}" method="post">
+            {% csrf_token %}
+            <p id="header-form">Регистрация</p>
+            {{ form.as_p }}
+            <button id="submit-button" type="submit">Зарегистрироваться</button>
+            <a id="link-button" href="{% url 'UserApp:login' %}">Назад</a>
+            <div id="error-message">{{error_message}}</div>
+    
+        </form>
+    
+</body>
+
+</html>

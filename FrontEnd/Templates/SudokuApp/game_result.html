@@ -1,0 +1,134 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Результаты игры №{{game.id}}</title>
+        <link rel="stylesheet" href="{% static 'SudokuApp/css/game.css' %}">
+        <script src="{% static 'SudokuApp/js/game.js' %}"></script>
+    </head>
+
+    <body>
+
+        <div id="parent">
+            <table cellspacing="0">
+
+                <tr>
+                    <td id="00">{{matrix.0.0}}</td>
+                    <td id="01">{{matrix.0.1}}</td>
+                    <td id="02">{{matrix.0.2}}</td>
+                    <td id="03">{{matrix.0.3}}</td>
+                    <td id="04">{{matrix.0.4}}</td>
+                    <td id="05">{{matrix.0.5}}</td>
+                    <td id="06">{{matrix.0.6}}</td>
+                    <td id="07">{{matrix.0.7}}</td>
+                    <td id="08">{{matrix.0.8}}</td>
+                </tr>
+                <tr>
+                    <td id="10">{{matrix.1.0}}</td>
+                    <td id="11">{{matrix.1.1}}</td>
+                    <td id="12">{{matrix.1.2}}</td>
+                    <td id="13">{{matrix.1.3}}</td>
+                    <td id="14">{{matrix.1.4}}</td>
+                    <td id="15">{{matrix.1.5}}</td>
+                    <td id="16">{{matrix.1.6}}</td>
+                    <td id="17">{{matrix.1.7}}</td>
+                    <td id="18">{{matrix.1.8}}</td>
+                </tr>
+                <tr>
+                    <td id="20">{{matrix.2.0}}</td>
+                    <td id="21">{{matrix.2.1}}</td>
+                    <td id="22">{{matrix.2.2}}</td>
+                    <td id="23">{{matrix.2.3}}</td>
+                    <td id="24">{{matrix.2.4}}</td>
+                    <td id="25">{{matrix.2.5}}</td>
+                    <td id="26">{{matrix.2.6}}</td>
+                    <td id="27">{{matrix.2.7}}</td>
+                    <td id="28">{{matrix.2.8}}</td>
+                </tr>
+                <tr>
+                    <td id="30">{{matrix.3.0}}</td>
+                    <td id="31">{{matrix.3.1}}</td>
+                    <td id="32">{{matrix.3.2}}</td>
+                    <td id="33">{{matrix.3.3}}</td>
+                    <td id="34">{{matrix.3.4}}</td>
+                    <td id="35">{{matrix.3.5}}</td>
+                    <td id="36">{{matrix.3.6}}</td>
+                    <td id="37">{{matrix.3.7}}</td>
+                    <td id="38">{{matrix.3.8}}</td>
+                </tr>
+                <tr>
+                    <td id="40">{{matrix.4.0}}</td>
+                    <td id="41">{{matrix.4.1}}</td>
+                    <td id="42">{{matrix.4.2}}</td>
+                    <td id="43">{{matrix.4.3}}</td>
+                    <td id="44">{{matrix.4.4}}</td>
+                    <td id="45">{{matrix.4.5}}</td>
+                    <td id="46">{{matrix.4.6}}</td>
+                    <td id="47">{{matrix.4.7}}</td>
+                    <td id="48">{{matrix.4.8}}</td>
+                </tr>
+                <tr>
+                    <td id="50">{{matrix.5.0}}</td>
+                    <td id="51">{{matrix.5.1}}</td>
+                    <td id="52">{{matrix.5.2}}</td>
+                    <td id="53">{{matrix.5.3}}</td>
+                    <td id="54">{{matrix.5.4}}</td>
+                    <td id="55">{{matrix.5.5}}</td>
+                    <td id="56">{{matrix.5.6}}</td>
+                    <td id="57">{{matrix.5.7}}</td>
+                    <td id="58">{{matrix.5.8}}</td>
+                </tr>
+                <tr>
+                    <td id="60">{{matrix.6.0}}</td>
+                    <td id="61">{{matrix.6.1}}</td>
+                    <td id="62">{{matrix.6.2}}</td>
+                    <td id="63">{{matrix.6.3}}</td>
+                    <td id="64">{{matrix.6.4}}</td>
+                    <td id="65">{{matrix.6.5}}</td>
+                    <td id="66">{{matrix.6.6}}</td>
+                    <td id="67">{{matrix.6.7}}</td>
+                    <td id="68">{{matrix.6.8}}</td>
+                </tr>
+                <tr>
+                    <td id="70">{{matrix.7.0}}</td>
+                    <td id="71">{{matrix.7.1}}</td>
+                    <td id="72">{{matrix.7.2}}</td>
+                    <td id="73">{{matrix.7.3}}</td>
+                    <td id="74">{{matrix.7.4}}</td>
+                    <td id="75">{{matrix.7.5}}</td>
+                    <td id="76">{{matrix.7.6}}</td>
+                    <td id="77">{{matrix.7.7}}</td>
+                    <td id="78">{{matrix.7.8}}</td>
+                </tr>
+                <tr>
+                    <td id="80">{{matrix.8.0}}</td>
+                    <td id="81">{{matrix.8.1}}</td>
+                    <td id="82">{{matrix.8.2}}</td>
+                    <td id="83">{{matrix.8.3}}</td>
+                    <td id="84">{{matrix.8.4}}</td>
+                    <td id="85">{{matrix.8.5}}</td>
+                    <td id="86">{{matrix.8.6}}</td>
+                    <td id="87">{{matrix.8.7}}</td>
+                    <td id="88">{{matrix.8.8}}</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div id="buttons">
+            <a href="{% url 'SudokuApp:choise_game' %}">На главную</a>
+        </div>
+
+        <script>
+            {% for move in moves %}
+                FillGameMove({{move.row}}, {{move.column}}, {{move.value}})
+            {% endfor %}
+        </script>
+        
+    </body>
+
+</html>

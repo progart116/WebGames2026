@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Игры - Главная</title>
+        <link rel="stylesheet" href="{% static 'WebGames2026/css/main.css' %}">
+    </head>
+
+    <body>
+        
+        <div id="center">
+            
+            <a href="{% url 'SudokuApp:choise_game' %}"><div>Судоку</div></a>
+            <a href="{% url 'UserApp:profile' %}"><div>Профиль: {{user.django_user.username}}</div></a>
+            <a href="{% url 'UserApp:logout' %}"><div>Выход</div></a>
+            
+        </div>
+    
+    </body>
+
+</html>

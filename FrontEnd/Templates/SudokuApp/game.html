@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Игра "Судоку" №{{game.id}}</title>
+        <link rel="stylesheet" href="{% static 'SudokuApp/css/game.css' %}">
+        <script src="{% static 'SudokuApp/js/game.js' %}"></script>
+    </head>
+
+    <body>
+
+        <div id="parent">
+            <table cellspacing="0">
+
+                <tr>
+                    <td id="00" onclick="CellClick(this)">{{matrix.0.0}}</td>
+                    <td id="01" onclick="CellClick(this)">{{matrix.0.1}}</td>
+                    <td id="02" onclick="CellClick(this)">{{matrix.0.2}}</td>
+                    <td id="03" onclick="CellClick(this)">{{matrix.0.3}}</td>
+                    <td id="04" onclick="CellClick(this)">{{matrix.0.4}}</td>
+                    <td id="05" onclick="CellClick(this)">{{matrix.0.5}}</td>
+                    <td id="06" onclick="CellClick(this)">{{matrix.0.6}}</td>
+                    <td id="07" onclick="CellClick(this)">{{matrix.0.7}}</td>
+                    <td id="08" onclick="CellClick(this)">{{matrix.0.8}}</td>
+                </tr>
+                <tr>
+                    <td id="10" onclick="CellClick(this)">{{matrix.1.0}}</td>
+                    <td id="11" onclick="CellClick(this)">{{matrix.1.1}}</td>
+                    <td id="12" onclick="CellClick(this)">{{matrix.1.2}}</td>
+                    <td id="13" onclick="CellClick(this)">{{matrix.1.3}}</td>
+                    <td id="14" onclick="CellClick(this)">{{matrix.1.4}}</td>
+                    <td id="15" onclick="CellClick(this)">{{matrix.1.5}}</td>
+                    <td id="16" onclick="CellClick(this)">{{matrix.1.6}}</td>
+                    <td id="17" onclick="CellClick(this)">{{matrix.1.7}}</td>
+                    <td id="18" onclick="CellClick(this)">{{matrix.1.8}}</td>
+                </tr>
+                <tr>
+                    <td id="20" onclick="CellClick(this)">{{matrix.2.0}}</td>
+                    <td id="21" onclick="CellClick(this)">{{matrix.2.1}}</td>
+                    <td id="22" onclick="CellClick(this)">{{matrix.2.2}}</td>
+                    <td id="23" onclick="CellClick(this)">{{matrix.2.3}}</td>
+                    <td id="24" onclick="CellClick(this)">{{matrix.2.4}}</td>
+                    <td id="25" onclick="CellClick(this)">{{matrix.2.5}}</td>
+                    <td id="26" onclick="CellClick(this)">{{matrix.2.6}}</td>
+                    <td id="27" onclick="CellClick(this)">{{matrix.2.7}}</td>
+                    <td id="28" onclick="CellClick(this)">{{matrix.2.8}}</td>
+                </tr>
+                <tr>
+                    <td id="30" onclick="CellClick(this)">{{matrix.3.0}}</td>
+                    <td id="31" onclick="CellClick(this)">{{matrix.3.1}}</td>
+                    <td id="32" onclick="CellClick(this)">{{matrix.3.2}}</td>
+                    <td id="33" onclick="CellClick(this)">{{matrix.3.3}}</td>
+                    <td id="34" onclick="CellClick(this)">{{matrix.3.4}}</td>
+                    <td id="35" onclick="CellClick(this)">{{matrix.3.5}}</td>
+                    <td id="36" onclick="CellClick(this)">{{matrix.3.6}}</td>
+                    <td id="37" onclick="CellClick(this)">{{matrix.3.7}}</td>
+                    <td id="38" onclick="CellClick(this)">{{matrix.3.8}}</td>
+                </tr>
+                <tr>
+                    <td id="40" onclick="CellClick(this)">{{matrix.4.0}}</td>
+                    <td id="41" onclick="CellClick(this)">{{matrix.4.1}}</td>
+                    <td id="42" onclick="CellClick(this)">{{matrix.4.2}}</td>
+                    <td id="43" onclick="CellClick(this)">{{matrix.4.3}}</td>
+                    <td id="44" onclick="CellClick(this)">{{matrix.4.4}}</td>
+                    <td id="45" onclick="CellClick(this)">{{matrix.4.5}}</td>
+                    <td id="46" onclick="CellClick(this)">{{matrix.4.6}}</td>
+                    <td id="47" onclick="CellClick(this)">{{matrix.4.7}}</td>
+                    <td id="48" onclick="CellClick(this)">{{matrix.4.8}}</td>
+                </tr>
+                <tr>
+                    <td id="50" onclick="CellClick(this)">{{matrix.5.0}}</td>
+                    <td id="51" onclick="CellClick(this)">{{matrix.5.1}}</td>
+                    <td id="52" onclick="CellClick(this)">{{matrix.5.2}}</td>
+                    <td id="53" onclick="CellClick(this)">{{matrix.5.3}}</td>
+                    <td id="54" onclick="CellClick(this)">{{matrix.5.4}}</td>
+                    <td id="55" onclick="CellClick(this)">{{matrix.5.5}}</td>
+                    <td id="56" onclick="CellClick(this)">{{matrix.5.6}}</td>
+                    <td id="57" onclick="CellClick(this)">{{matrix.5.7}}</td>
+                    <td id="58" onclick="CellClick(this)">{{matrix.5.8}}</td>
+                </tr>
+                <tr>
+                    <td id="60" onclick="CellClick(this)">{{matrix.6.0}}</td>
+                    <td id="61" onclick="CellClick(this)">{{matrix.6.1}}</td>
+                    <td id="62" onclick="CellClick(this)">{{matrix.6.2}}</td>
+                    <td id="63" onclick="CellClick(this)">{{matrix.6.3}}</td>
+                    <td id="64" onclick="CellClick(this)">{{matrix.6.4}}</td>
+                    <td id="65" onclick="CellClick(this)">{{matrix.6.5}}</td>
+                    <td id="66" onclick="CellClick(this)">{{matrix.6.6}}</td>
+                    <td id="67" onclick="CellClick(this)">{{matrix.6.7}}</td>
+                    <td id="68" onclick="CellClick(this)">{{matrix.6.8}}</td>
+                </tr>
+                <tr>
+                    <td id="70" onclick="CellClick(this)">{{matrix.7.0}}</td>
+                    <td id="71" onclick="CellClick(this)">{{matrix.7.1}}</td>
+                    <td id="72" onclick="CellClick(this)">{{matrix.7.2}}</td>
+                    <td id="73" onclick="CellClick(this)">{{matrix.7.3}}</td>
+                    <td id="74" onclick="CellClick(this)">{{matrix.7.4}}</td>
+                    <td id="75" onclick="CellClick(this)">{{matrix.7.5}}</td>
+                    <td id="76" onclick="CellClick(this)">{{matrix.7.6}}</td>
+                    <td id="77" onclick="CellClick(this)">{{matrix.7.7}}</td>
+                    <td id="78" onclick="CellClick(this)">{{matrix.7.8}}</td>
+                </tr>
+                <tr>
+                    <td id="80" onclick="CellClick(this)">{{matrix.8.0}}</td>
+                    <td id="81" onclick="CellClick(this)">{{matrix.8.1}}</td>
+                    <td id="82" onclick="CellClick(this)">{{matrix.8.2}}</td>
+                    <td id="83" onclick="CellClick(this)">{{matrix.8.3}}</td>
+                    <td id="84" onclick="CellClick(this)">{{matrix.8.4}}</td>
+                    <td id="85" onclick="CellClick(this)">{{matrix.8.5}}</td>
+                    <td id="86" onclick="CellClick(this)">{{matrix.8.6}}</td>
+                    <td id="87" onclick="CellClick(this)">{{matrix.8.7}}</td>
+                    <td id="88" onclick="CellClick(this)">{{matrix.8.8}}</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div id="digits">
+            <table cellspacing="0">
+                <tr>
+                    <td class="choise_digit" onclick="ChangeDigit(1, '{% url 'SudokuApp:change_move' game.id %}')">1</td>
+                    <td class="choise_digit" onclick="ChangeDigit(2, '{% url 'SudokuApp:change_move' game.id %}')">2</td>
+                    <td class="choise_digit" onclick="ChangeDigit(3, '{% url 'SudokuApp:change_move' game.id %}')">3</td>
+                    <td class="choise_digit" onclick="ChangeDigit(4, '{% url 'SudokuApp:change_move' game.id %}')">4</td>
+                    <td class="choise_digit" onclick="ChangeDigit(5, '{% url 'SudokuApp:change_move' game.id %}')">5</td>
+                    <td class="choise_digit" onclick="ChangeDigit(6, '{% url 'SudokuApp:change_move' game.id %}')">6</td>
+                    <td class="choise_digit" onclick="ChangeDigit(7, '{% url 'SudokuApp:change_move' game.id %}')">7</td>
+                    <td class="choise_digit" onclick="ChangeDigit(8, '{% url 'SudokuApp:change_move' game.id %}')">8</td>
+                    <td class="choise_digit" onclick="ChangeDigit(9, '{% url 'SudokuApp:change_move' game.id %}')">9</td>
+                    <td class="choise_digit" onclick="ChangeDigit(0, '{% url 'SudokuApp:change_move' game.id %}')">X</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="buttons">
+            <a href="{% url 'SudokuApp:check_game' game.id %}">Проверить</a>
+            <a href="{% url 'SudokuApp:choise_game' %}">На главную</a>
+        </div>
+
+        <script>
+            
+            MarkChangeableCells();
+
+            {% for move in moves %}
+                FillGameMove({{move.row}}, {{move.column}}, {{move.value}})
+            {% endfor %}
+
+            {% for cell in incorrect_cells %}
+            MarkIncorrectCell("{{cell}}");
+            {% endfor %}
+
+        </script>
+        
+    </body>
+
+</html>
